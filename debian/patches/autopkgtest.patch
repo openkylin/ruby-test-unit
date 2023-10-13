@@ -1,11 +1,18 @@
-Description: disable 3 failing tests when running autopkgtests
-Author: Cédric Boutillier <boutil@debian.org>
+From: =?utf-8?q?C=C3=A9dric_Boutillier?= <boutil@debian.org>
+Date: Fri, 13 Oct 2023 17:21:33 +0000
+Subject: disable 3 failing tests when running autopkgtests
+
 Last-Update: 2018-08-17
 Forwarded: not-needed
+---
+ test/test-test-case.rb | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
+diff --git a/test/test-test-case.rb b/test/test-test-case.rb
+index a02577d..ebc722b 100644
 --- a/test/test-test-case.rb
 +++ b/test/test-test-case.rb
-@@ -105,7 +105,7 @@
+@@ -110,7 +110,7 @@ module Test
                           ],
                         },
                       ],
@@ -14,7 +21,7 @@ Forwarded: not-needed
  
          assert do
            not test_case.passed?
-@@ -152,7 +152,7 @@
+@@ -157,7 +157,7 @@ module Test
                           ],
                         },
                       ],
@@ -23,7 +30,7 @@ Forwarded: not-needed
  
          assert do
            not test_case.passed?
-@@ -204,7 +204,7 @@
+@@ -209,7 +209,7 @@ module Test
                           :location  => location,
                         },
                       ],
