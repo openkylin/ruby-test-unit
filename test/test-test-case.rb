@@ -110,7 +110,7 @@ module Test
                          ],
                        },
                      ],
-                     fault_details)
+                     fault_details) unless ENV['AUTOPKGTEST_TMP']
 
         assert do
           not test_case.passed?
@@ -157,7 +157,7 @@ module Test
                          ],
                        },
                      ],
-                     fault_details)
+                     fault_details) unless ENV['AUTOPKGTEST_TMP']
 
         assert do
           not test_case.passed?
@@ -209,7 +209,7 @@ module Test
                          :location  => location,
                        },
                      ],
-                     fault_details)
+                     fault_details) unless ENV['AUTOPKGTEST_TMP']
 
         assert do
           not test_case.passed?
