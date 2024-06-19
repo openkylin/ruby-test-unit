@@ -1,25 +1,24 @@
 Source: ruby-test-unit
 Section: ruby
 Priority: optional
+Priority: optional
 Maintainer: Openkylin Developers <packaging@lists.openkylin.top>
 Build-Depends: debhelper-compat (= 13),
-               gem2deb,
+               gem2deb (>= 1),
                rake,
                ruby-power-assert
-Standards-Version: 4.5.1
+Standards-Version: 4.6.2
 Vcs-Git: https://gitee.com/openkylin/ruby-test-unit.git
 Vcs-Browser: https://gitee.com/openkylin/ruby-test-unit
 Homepage: https://test-unit.github.io/
 Testsuite: autopkgtest-pkg-ruby
-XS-Ruby-Versions: all
 Rules-Requires-Root: no
 
 Package: ruby-test-unit
 Architecture: all
-XB-Ruby-Versions: ${ruby:Versions}
 Multi-Arch: foreign
-Depends: ruby-power-assert,
-         ${misc:Depends},
+Depends: ${misc:Depends},
+         ${ruby:Depends},
          ${shlibs:Depends}
 Description: unit testing framework for Ruby
  Test::Unit (test-unit) is a unit testing framework for Ruby, based on xUnit
