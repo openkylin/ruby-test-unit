@@ -1,7 +1,6 @@
 Source: ruby-test-unit
 Section: ruby
 Priority: optional
-Priority: optional
 Maintainer: Openkylin Developers <packaging@lists.openkylin.top>
 Build-Depends: debhelper-compat (= 13),
                gem2deb (>= 1),
