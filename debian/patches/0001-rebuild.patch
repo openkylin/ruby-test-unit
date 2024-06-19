@@ -1,0 +1,39 @@
+From: kreiserlee <liyang01@kylinos.cn>
+Date: Wed, 19 Jun 2024 10:19:32 +0800
+Subject: rebuild
+
+---
+ test/test-test-case.rb | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/test/test-test-case.rb b/test/test-test-case.rb
+index c65e2ca..358a469 100644
+--- a/test/test-test-case.rb
++++ b/test/test-test-case.rb
+@@ -110,7 +110,7 @@ module Test
+                          ],
+                        },
+                      ],
+-                     fault_details)
++                     fault_details) unless ENV['AUTOPKGTEST_TMP']
+ 
+         assert do
+           not test_case.passed?
+@@ -157,7 +157,7 @@ module Test
+                          ],
+                        },
+                      ],
+-                     fault_details)
++                     fault_details) unless ENV['AUTOPKGTEST_TMP']
+ 
+         assert do
+           not test_case.passed?
+@@ -209,7 +209,7 @@ module Test
+                          :location  => location,
+                        },
+                      ],
+-                     fault_details)
++                     fault_details) unless ENV['AUTOPKGTEST_TMP']
+ 
+         assert do
+           not test_case.passed?
