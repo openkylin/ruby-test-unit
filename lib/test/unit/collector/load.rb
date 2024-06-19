@@ -39,7 +39,8 @@ module Test
             froms = @default_test_paths if froms.empty?
             froms = ["."] if froms.empty?
             test_suites = []
-            already_gathered = find_test_cases
+            already_gathered = {}
+            find_test_cases(already_gathered)
             froms.each do |from|
               from = resolve_path(from)
               if from.directory?
@@ -60,16 +61,19 @@ module Test
               test_suite = test_suites.first
             end
 
+            adjust_ractor_tests(test_suite)
+
             test_suite
           end
         end
 
-        def find_test_cases(ignore=[])
+        def find_test_cases(already_gathered)
           test_cases = []
           TestCase::DESCENDANTS.each do |test_case|
-            test_cases << test_case unless ignore.include?(test_case)
+            next if already_gathered.key?(test_case)
+            test_cases << test_case
+            already_gathered[test_case] = true
           end
-          ignore.concat(test_cases)
           test_cases
         end
 

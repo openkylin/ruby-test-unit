@@ -1,4 +1,4 @@
-# Copyright (C) 2008-2017  Kouhei Sutou <kou@clear-code.com>
+# Copyright (C) 2008-2023  Sutou Kouhei <kou@clear-code.com>
 
 module Test
   module Unit
@@ -18,7 +18,7 @@ module Test
         ["verbose", UI::Console::OutputLevel::VERBOSE],
       ]
       opts.on('-v', '--verbose=[LEVEL]', output_levels,
-              "Set the output level (default is verbose).",
+              "Set the output level (default is normal).",
               "(#{auto_runner.keyword_display(output_levels)})") do |level|
         level ||= output_levels.assoc("verbose")[1]
         auto_runner.runner_options[:output_level] = level
@@ -49,6 +49,17 @@ module Test
               "Uses MAX as max terminal width for progress mark",
               "(default is auto)") do |max|
         auto_runner.runner_options[:progress_row_max] = max
+      end
+
+      progress_styles = [
+        ["inplace", :inplace],
+        ["mark", :mark],
+        ["fault-only", :fault_only],
+      ]
+      opts.on("--progress-style=STYLE", progress_styles,
+              "Uses STYLE as progress style",
+              "(#{auto_runner.keyword_display(progress_styles)}") do |style|
+        auto_runner.runner_options[:progress_style] = style
       end
 
       opts.on("--no-show-detail-immediately",
